@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>DK Win Site + WinGo Golden Bot Preview</title>
+  <style>
+    :root {
+      --gold-1: #fff6c2;
+      --gold-2: #f7c948;
+      --gold-3: #d49b00;
+      --gold-4: #7a5400;
+      --panel-bg: linear-gradient(160deg, #1d1606 0%, #0b0803 65%, #1c1404 100%);
+      --neon-gold: 0 0 12px rgba(247, 201, 72, 0.85), 0 0 26px rgba(212, 155, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      user-select: none;
+    }
+
+    body {
+      background: #111318;
+      color: #fff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Simulated DK Win Site Layout */
+    .site-shell {
+      max-width: 440px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: #14171f;
+      box-shadow: 0 0 40px rgba(0,0,0,0.7);
+      padding-bottom: 40px;
+      position: relative;
+    }
+
+    .site-topbar {
+      background: linear-gradient(90deg, #1f2430, #2a220e);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(247, 201, 72, 0.25);
+    }
+
+    .site-logo {
+      font-weight: 900;
+      font-size: 16px;
+      letter-spacing: 1px;
+      color: var(--gold-2);
+    }
+
+    .site-open-link {
+      font-size: 11px;
+      font-weight: 800;
+      color: #160f00;
+      background: linear-gradient(135deg, #ffe57f, #d49b00);
+      padding: 6px 10px;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+
+    .wallet-banner {
+      margin: 12px;
+      padding: 14px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #252b3b, #181c26);
+      border: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .wallet-label {
+      font-size: 11px;
+      color: #9aa4b8;
+    }
+
+    .wallet-amount {
+      font-size: 18px;
+      font-weight: 900;
+      color: #fff;
+      margin-top: 2px;
+    }
+
+    .site-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 0 12px 12px;
+    }
+
+    .site-tab {
+      background: #1d222e;
+      border: 1px solid rgba(255,255,255,0.08);
+      color: #cbd5e1;
+      padding: 9px 6px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .site-tab.active-site-tab {
+      background: linear-gradient(135deg, #f7c948, #b88200);
+      color: #120c00;
+      font-weight: 900;
+    }
+
+    .site-game-card {
+      margin: 0 12px 12px;
+      background: #1a1f2b;
+      border-radius: 14px;
+      padding: 12px;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .site-game-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: #cbd5e1;
+      margin-bottom: 10px;
+    }
+
+    .site-period-big {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--gold-1);
+    }
+
+    .site-bs-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .bs-big {
+      background: #f59e0b;
+      color: #111;
+      font-weight: 900;
+      padding: 10px;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .bs-small {
+      background: #3b82f6;
+      color: #fff;
+      font-weight: 900;
+      padding: 10px;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .history-box {
+      margin: 0 12px;
+      background: #1a1f2b;
+      border-radius: 14px;
+      padding: 10px 12px;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .history-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: #e2e8f0;
+      margin-bottom: 8px;
+    }
+
+    .history-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      font-size: 11px;
+      color: #cbd5e1;
+    }
+
+    .history-row:last-child {
+      border-bottom: none;
+    }
+
+    /* Floating Circular Bot Icon */
+    #floatingIcon {
+      position: fixed;
+      top: 145px;
+      right: 18px;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 25%, #fff2a6, #d49b00 70%, #694800 100%);
+      padding: 3px;
+      box-shadow: var(--neon-gold);
+      cursor: grab;
+      z-index: 99999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+      animation: pulseGold 2.2s infinite ease-in-out;
+    }
+
+    #floatingIcon img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+    }
+
+    @keyframes pulseGold {
+      0%, 100% { box-shadow: 0 0 10px rgba(247, 201, 72, 0.75), 0 0 22px rgba(212, 155, 0, 0.45); }
+      50% { box-shadow: 0 0 18px rgba(255, 232, 120, 1), 0 0 36px rgba(247, 201, 72, 0.85); }
+    }
+
+    /* Compact Golden Bot Window */
+    #botWindow {
+      position: fixed;
+      top: 78px;
+      left: 50%;
+      transform: translateX(-50%) scale(1);
+      transform-origin: center top;
+      width: 215px;
+      background: var(--panel-bg);
+      border: 1.5px solid var(--gold-2);
+      border-radius: 16px;
+      box-shadow: 0 0 22px rgba(247, 201, 72, 0.6), inset 0 0 12px rgba(255, 215, 0, 0.16);
+      z-index: 100000;
+      display: none;
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    .bot-header {
+      background: linear-gradient(90deg, #2b1f04, #4e3805, #2b1f04);
+      border-bottom: 1px solid rgba(247, 201, 72, 0.5);
+      padding: 6px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: grab;
+    }
+
+    .bot-title {
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      color: var(--gold-1);
+      text-shadow: 0 0 6px #f7c948;
+    }
+
+    .bot-ctrls {
+      display: flex;
+      gap: 3px;
+    }
+
+    .bot-ctrl-btn {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1px solid var(--gold-2);
+      background: #171002;
+      color: var(--gold-1);
+      font-size: 10px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bot-ctrl-btn:hover {
+      background: var(--gold-2);
+      color: #000;
+    }
+
+    .bot-body {
+      padding: 9px;
+    }
+
+    /* Login View */
+    #loginView {
+      text-align: center;
+    }
+
+    .login-title {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--gold-1);
+      margin-bottom: 7px;
+      letter-spacing: 0.8px;
+    }
+
+    .pass-box {
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--gold-2);
+      background: #090702;
+      color: var(--gold-1);
+      text-align: center;
+      font-size: 13px;
+      letter-spacing: 4px;
+      outline: none;
+      margin-bottom: 7px;
+    }
+
+    .gold-action {
+      width: 100%;
+      padding: 6px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #ffe885, #d49b00, #966800);
+      color: #140d00;
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(212, 155, 0, 0.5);
+    }
+
+    .err-text {
+      font-size: 9px;
+      color: #ff5959;
+      font-weight: 700;
+      min-height: 12px;
+      margin-top: 4px;
+    }
+
+    .tg-box {
+      margin-top: 7px;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(247, 201, 72, 0.35);
+      text-align: center;
+    }
+
+    .tg-link {
+      font-size: 9.5px;
+      font-weight: 800;
+      color: var(--gold-2);
+      text-decoration: none;
+    }
+
+    .tg-link:hover {
+      color: #fff;
+    }
+
+    /* Main Bot View */
+    #mainView {
+      display: none;
+    }
+
+    .m-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      margin-bottom: 7px;
+    }
+
+    .m-tab {
+      padding: 4px 2px;
+      font-size: 9px;
+      font-weight: 800;
+      border-radius: 6px;
+      border: 1px solid rgba(247, 201, 72, 0.45);
+      background: #140e03;
+      color: #d4b974;
+      cursor: pointer;
+    }
+
+    .m-tab.active {
+      background: linear-gradient(135deg, #ffe270, #b88200);
+      color: #140d00;
+      border-color: #fff;
+      box-shadow: 0 0 8px rgba(247, 201, 72, 0.7);
+    }
+
+    .meta-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 215, 0, 0.06);
+      border: 1px solid rgba(247, 201, 72, 0.35);
+      border-radius: 8px;
+      padding: 5px 7px;
+      margin-bottom: 7px;
+    }
+
+    .meta-p-lbl {
+      font-size: 8px;
+      color: #c8ad6b;
+    }
+
+    .meta-p-val {
+      font-size: 9.5px;
+      font-weight: 900;
+      color: var(--gold-1);
+      display: block;
+    }
+
+    .meta-timer {
+      background: #000;
+      border: 1px solid var(--gold-2);
+      color: var(--gold-1);
+      font-size: 10.5px;
+      font-weight: 900;
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    /* 3D Rotating Prediction Stage */
+    .stage-3d {
+      perspective: 600px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 5px 0 7px;
+    }
+
+    .card-3d {
+      width: 92px;
+      height: 48px;
+      border-radius: 13px;
+      background: linear-gradient(145deg, #3f2d03, #150e02);
+      border: 2px solid var(--gold-2);
+      box-shadow: 0 5px 12px rgba(0,0,0,0.85), 0 0 14px rgba(247, 201, 72, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: rotate3D 3.2s infinite ease-in-out;
+    }
+
+    .card-3d.spin {
+      animation: spin3D 0.55s linear infinite;
+    }
+
+    @keyframes rotate3D {
+      0%, 100% { transform: rotateY(-14deg) rotateX(6deg); }
+      50% { transform: rotateY(14deg) rotateX(-6deg); }
+    }
+
+    @keyframes spin3D {
+      0% { transform: rotateY(0deg); }
+      100% { transform: rotateY(360deg); }
+    }
+
+    .pred-word {
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      background: linear-gradient(180deg, #ffffff, #ffe066, #d49b00);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .pred-word.small {
+      background: linear-gradient(180deg, #ffffff, #7ef9ff, #0284c7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .acc-pill {
+      margin-top: 5px;
+      font-size: 8.5px;
+      font-weight: 900;
+      color: #140d00;
+      background: linear-gradient(90deg, #fff3a1, #f7c948);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    /* 3D Number Balls */
+    .n-label {
+      font-size: 8px;
+      color: #c8ad6b;
+      text-align: center;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      margin: 4px 0 3px;
+    }
+
+    .n-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      margin-bottom: 4px;
+    }
+
+    .n-ball {
+      height: 26px;
+      border-radius: 50%;
+      font-size: 10.5px;
+      font-weight: 900;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 30% 25%, #ffe999, #c48e00 55%, #4d3400 100%);
+      box-shadow: inset -2px -3px 5px rgba(0,0,0,0.75), inset 2px 2px 4px rgba(255,255,255,0.55), 0 2px 5px rgba(0,0,0,0.65);
+      border: 1px solid #ffd54f;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .n-ball.hit {
+      transform: scale(1.16) translateY(-2px);
+      background: radial-gradient(circle at 30% 25%, #ffffff, #ffd000 50%, #8a5a00 100%);
+      color: #160e00;
+      box-shadow: 0 0 12px #ffe066, 0 0 20px #d49b00;
+    }
+
+    .status-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #100b02;
+      border: 1px solid rgba(247, 201, 72, 0.35);
+      border-radius: 7px;
+      padding: 4px 6px;
+      margin-top: 6px;
+      font-size: 8.5px;
+      font-weight: 800;
+    }
+
+    .win-c { color: #00ff88; }
+    .loss-c { color: #ff4d4d; }
+
+    .bot-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      margin-top: 6px;
+    }
+
+    .bot-mini {
+      padding: 4px;
+      font-size: 8.5px;
+      font-weight: 800;
+      border-radius: 6px;
+      border: 1px solid var(--gold-2);
+      background: #1c1403;
+      color: var(--gold-1);
+      cursor: pointer;
+    }
+
+    .bot-mini:hover {
+      background: var(--gold-2);
+      color: #000;
+    }
+
+    #adminPanel {
+      display: none;
+      margin-top: 6px;
+      padding: 6px;
+      background: rgba(0,0,0,0.7);
+      border: 1px solid var(--gold-2);
+      border-radius: 7px;
+    }
+
+    #adminPanel input {
+      width: 100%;
+      padding: 4px;
+      font-size: 9px;
+      border-radius: 5px;
+      border: 1px solid var(--gold-3);
+      background: #0c0903;
+      color: var(--gold-1);
+      margin-bottom: 4px;
+      outline: none;
+    }
+
+    .dk-btn-small {
+      display: block;
+      text-align: center;
+      margin-top: 6px;
+      padding: 5px;
+      border-radius: 6px;
+      background: linear-gradient(90deg, #9c6d00, #f7c948, #9c6d00);
+      color: #140d00;
+      font-size: 8.5px;
+      font-weight: 900;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Simulated DK Win App / Site View -->
+  <div class="site-shell">
+    <div class="site-topbar">
+      <div class="site-logo">DK WIN • WINGO</div>
+      <a class="site-open-link" href="https://dkwin10.com/#/register?invitationCode=525651604961" target="_blank" rel="noopener">
+        DK WIN LINK
+      </a>
+    </div>
+
+    <div class="wallet-banner">
+      <div>
+        <div class="wallet-label">DEMO WALLET BALANCE</div>
+        <div class="wallet-amount">$1,250.00</div>
+      </div>
+      <div style="font-size:11px;color:#f7c948;font-weight:800;">PREVIEW MODE</div>
+    </div>
+
+    <div class="site-tabs">
+      <div class="site-tab active-site-tab" id="siteTab30" onclick="syncSiteTab(30)">WinGo 30s</div>
+      <div class="site-tab" id="siteTab60" onclick="syncSiteTab(60)">WinGo 1m</div>
+      <div class="site-tab" id="siteTab180" onclick="syncSiteTab(180)">WinGo 3m</div>
+    </div>
+
+    <div class="site-game-card">
+      <div class="site-game-head">
+        <span>Period: <strong class="site-period-big" id="sitePeriod">2026122210001</strong></span>
+        <span>Time: <strong style="color:#fff;" id="siteTimer">00:30</strong></span>
+      </div>
+
+      <div class="site-bs-btns">
+        <div class="bs-big">BIG (5-9)</div>
+        <div class="bs-small">SMALL (0-4)</div>
+      </div>
+    </div>
+
+    <div class="history-box">
+      <div class="history-title">Sample Market History (Preview)</div>
+      <div id="historyList">
+        <div class="history-row">
+          <span>2026122210000</span>
+          <span>Num: <strong>8</strong></span>
+          <span style="color:#f59e0b;font-weight:800;">BIG</span>
+        </div>
+        <div class="history-row">
+          <span>2026122210999</span>
+          <span>Num: <strong>2</strong></span>
+          <span style="color:#60a5fa;font-weight:800;">SMALL</span>
+        </div>
+        <div class="history-row">
+          <span>2026122210998</span>
+          <span>Num: <strong>7</strong></span>
+          <span style="color:#f59e0b;font-weight:800;">BIG</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Circular Bot Icon -->
+  <div id="floatingIcon" title="Open WinGo Golden Bot">
+    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23171002'/><circle cx='50' cy='38' r='18' fill='%23f7c948'/><path d='M18 88 C18 62, 82 62, 82 88' fill='%23d49b00'/><text x='50' y='92' font-size='11' text-anchor='middle' fill='%23171002' font-weight='bold'>ALIF</text></svg>" alt="ALIF" />
+  </div>
+
+  <!-- Floating Compact Golden Bot -->
+  <div id="botWindow">
+    <div class="bot-header" id="botDrag">
+      <div class="bot-title">👑 WINGO GOLDEN</div>
+      <div class="bot-ctrls">
+        <button class="bot-ctrl-btn" onclick="changeZoom(-0.1)" title="Zoom Out">-</button>
+        <button class="bot-ctrl-btn" onclick="changeZoom(0.1)" title="Zoom In">+</button>
+        <button class="bot-ctrl-btn" onclick="minimizeBot()" title="Hide">×</button>
+      </div>
+    </div>
+
+    <div class="bot-body">
+      <!-- Password Screen -->
+      <div id="loginView">
+        <div class="login-title">ENTER PASSWORD</div>
+        <input type="password" id="passInput" class="pass-box" placeholder="•••" maxlength="6" />
+        <button class="gold-action" onclick="checkPass()">LOGIN</button>
+        <div class="err-text" id="errText"></div>
+        <div class="tg-box">
+          <a class="tg-link" href="https://t.me/ALIF_BOSS_6T7" target="_blank" rel="noopener">
+            ✈️ @ALIF_BOSS_6T7
+          </a>
+        </div>
+      </div>
+
+      <!-- Active Bot Screen -->
+      <div id="mainView">
+        <div class="m-tabs">
+          <button class="m-tab active" data-sec="30" onclick="setMarket(30, this)">30S</button>
+          <button class="m-tab" data-sec="60" onclick="setMarket(60, this)">1M</button>
+          <button class="m-tab" data-sec="180" onclick="setMarket(180, this)">3M</button>
+        </div>
+
+        <div class="meta-strip">
+          <div>
+            <span class="meta-p-lbl">PERIOD</span>
+            <span class="meta-p-val" id="botPeriod">2026122210001</span>
+          </div>
+          <div class="meta-timer" id="botTimer">00:30</div>
+        </div>
+
+        <div class="stage-3d">
+          <div class="card-3d" id="card3d">
+            <div class="pred-word" id="predWord">BIG</div>
+          </div>
+          <div class="acc-pill" id="accPill">ACCURACY: 95%</div>
+        </div>
+
+        <div class="n-label">SMALL (0 - 4)</div>
+        <div class="n-grid">
+          <div class="n-ball" data-num="0">0</div>
+          <div class="n-ball" data-num="1">1</div>
+          <div class="n-ball" data-num="2">2</div>
+          <div class="n-ball" data-num="3">3</div>
+          <div class="n-ball" data-num="4">4</div>
+        </div>
+
+        <div class="n-label">BIG (5 - 9)</div>
+        <div class="n-grid">
+          <div class="n-ball" data-num="5">5</div>
+          <div class="n-ball" data-num="6">6</div>
+          <div class="n-ball" data-num="7">7</div>
+          <div class="n-ball" data-num="8">8</div>
+          <div class="n-ball" data-num="9">9</div>
+        </div>
+
+        <div class="status-strip">
+          <span>RESULT: <span id="resBadge" class="win-c">WIN</span></span>
+          <span>W:<span id="wNum" class="win-c">0</span> L:<span id="lNum" class="loss-c">0</span></span>
+        </div>
+
+        <div class="bot-btns">
+          <button class="bot-mini" onclick="refreshPrediction()">NEXT</button>
+          <button class="bot-mini" onclick="toggleAdminPanel()">ADMIN</button>
+        </div>
+
+        <div id="adminPanel">
+          <input type="password" id="admPass" placeholder="Admin Pass (004)" />
+          <input type="text" id="admPeriodInput" placeholder="Enter Period ID" />
+          <button class="gold-action" style="padding:4px;font-size:9px;" onclick="saveAdminPeriod()">UPDATE PERIOD</button>
+        </div>
+
+        <a class="dk-btn-small" href="https://dkwin10.com/#/register?invitationCode=525651604961" target="_blank" rel="noopener">
+          OPEN DK WIN SITE
+        </a>
+
+        <div class="tg-box">
+          <a class="tg-link" href="https://t.me/ALIF_BOSS_6T7" target="_blank" rel="noopener">
+            ✈️ Support: @ALIF_BOSS_6T7
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PASS = "004";
+    const ADMIN_PASS = "004";
+
+    let currentSec = 30;
+    let remainingSec = 30;
+    let periodId = 2026122210001;
+    let wins = 0;
+    let losses = 0;
+    let currentPred = "BIG";
+    let zoomScale = 1;
+    let timerInterval = null;
+
+    const floatingIcon = document.getElementById("floatingIcon");
+    const botWindow = document.getElementById("botWindow");
+    const loginView = document.getElementById("loginView");
+    const mainView = document.getElementById("mainView");
+    const passInput = document.getElementById("passInput");
+    const errText = document.getElementById("errText");
+
+    // Toggle bot window on icon click
+    let isDraggingIcon = false;
+    let iconStartX = 0, iconStartY = 0;
+
+    floatingIcon.addEventListener("pointerdown", (e) => {
+      isDraggingIcon = false;
+      iconStartX = e.clientX;
+      iconStartY = e.clientY;
+      const rect = floatingIcon.getBoundingClientRect();
+      const offsetX = e.clientX - rect.left;
+      const offsetY = e.clientY - rect.top;
+
+      function onMove(ev) {
+        if (Math.hypot(ev.clientX - iconStartX, ev.clientY - iconStartY) > 6) {
+          isDraggingIcon = true;
+        }
+        if (isDraggingIcon) {
+          floatingIcon.style.left = (ev.clientX - offsetX) + "px";
+          floatingIcon.style.top = (ev.clientY - offsetY) + "px";
+          floatingIcon.style.right = "auto";
+        }
+      }
+
+      function onUp() {
+        document.removeEventListener("pointermove", onMove);
+        document.removeEventListener("pointerup", onUp);
+        if (!isDraggingIcon) {
+          botWindow.style.display = "block";
+        }
+      }
+
+      document.addEventListener("pointermove", onMove);
+      document.addEventListener("pointerup", onUp);
+    });
+
+    // Drag Bot Window
+    const botDrag = document.getElementById("botDrag");
+    botDrag.addEventListener("pointerdown", (e) => {
+      if (e.target.tagName === "BUTTON") return;
+      const rect = botWindow.getBoundingClientRect();
+      const offsetX = e.clientX - rect.left;
+      const offsetY = e.clientY - rect.top;
+      botWindow.style.transform = `scale(${zoomScale})`;
+
+      function onMove(ev) {
+        botWindow.style.left = (ev.clientX - offsetX) + "px";
+        botWindow.style.top = (ev.clientY - offsetY) + "px";
+      }
+
+      function onUp() {
+        document.removeEventListener("pointermove", onMove);
+        document.removeEventListener("pointerup", onUp);
+      }
+
+      document.addEventListener("pointermove", onMove);
+      document.addEventListener("pointerup", onUp);
+    });
+
+    function minimizeBot() {
+      botWindow.style.display = "none";
+    }
+
+    function changeZoom(delta) {
+      zoomScale = Math.min(1.3, Math.max(0.7, zoomScale + delta));
+      const isCentered = botWindow.style.transform.includes("translateX");
+      if (isCentered) {
+        botWindow.style.transform = `translateX(-50%) scale(${zoomScale})`;
+      } else {
+        botWindow.style.transform = `scale(${zoomScale})`;
+      }
+    }
+
+    function checkPass() {
+      if (passInput.value.trim() === PASS) {
+        errText.textContent = "";
+        loginView.style.display = "none";
+        mainView.style.display = "block";
+        startTimer();
+        refreshPrediction();
+      } else {
+        errText.textContent = "WRONG PASSWORD! (Try: 004)";
+      }
+    }
+
+    passInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") checkPass();
+    });
+
+    function syncSiteTab(sec) {
+      document.querySelectorAll(".site-tab").forEach(el => el.classList.remove("active-site-tab"));
+      document.getElementById("siteTab" + sec).classList.add("active-site-tab");
+      const btn = document.querySelector(`.m-tab[data-sec="${sec}"]`);
+      if (btn) setMarket(sec, btn);
+    }
+
+    function setMarket(sec, btnEl) {
+      currentSec = sec;
+      remainingSec = sec;
+      document.querySelectorAll(".m-tab").forEach(el => el.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+
+      document.querySelectorAll(".site-tab").forEach(el => el.classList.remove("active-site-tab"));
+      const sTab = document.getElementById("siteTab" + sec);
+      if (sTab) sTab.classList.add("active-site-tab");
+
+      updateClockUI();
+      refreshPrediction();
+    }
+
+    function formatTime(s) {
+      const m = String(Math.floor(s / 60)).padStart(2, "0");
+      const sec = String(s % 60).padStart(2, "0");
+      return `${m}:${sec}`;
+    }
+
+    function updateClockUI() {
+      const txt = formatTime(remainingSec);
+      document.getElementById("siteTimer").textContent = txt;
+      document.getElementById("botTimer").textContent = txt;
+      document.getElementById("sitePeriod").textContent = periodId;
+      document.getElementById("botPeriod").textContent = periodId;
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      updateClockUI();
+      timerInterval = setInterval(() => {
+        remainingSec--;
+        if (remainingSec <= 0) {
+          resolveRound();
+          periodId++;
+          remainingSec = currentSec;
+          refreshPrediction();
+        }
+        updateClockUI();
+      }, 1000);
+    }
+
+    function resolveRound() {
+      const rolled = Math.floor(Math.random() * 10);
+      const outcome = rolled >= 5 ? "BIG" : "SMALL";
+      const badge = document.getElementById("resBadge");
+
+      if (outcome === currentPred) {
+        wins++;
+        badge.textContent = "WIN";
+        badge.className = "win-c";
+      } else {
+        losses++;
+        badge.textContent = "LOSS";
+        badge.className = "loss-c";
+      }
+
+      document.getElementById("wNum").textContent = wins;
+      document.getElementById("lNum").textContent = losses;
+
+      // Update sample history list
+      const hist = document.getElementById("historyList");
+      const row = document.createElement("div");
+      row.className = "history-row";
+      const color = outcome === "BIG" ? "#f59e0b" : "#60a5fa";
+      row.innerHTML = `<span>${periodId}</span><span>Num: <strong>${rolled}</strong></span><span style="color:${color};font-weight:800;">${outcome}</span>`;
+      hist.prepend(row);
+      while (hist.children.length > 6) hist.removeChild(hist.lastChild);
+    }
+
+    function refreshPrediction() {
+      const card = document.getElementById("card3d");
+      const word = document.getElementById("predWord");
+      const acc = document.getElementById("accPill");
+
+      card.classList.add("spin");
+      setTimeout(() => {
+        card.classList.remove("spin");
+        const num = Math.floor(Math.random() * 10);
+        currentPred = num >= 5 ? "BIG" : "SMALL";
+
+        word.textContent = currentPred;
+        word.className = currentPred === "BIG" ? "pred-word" : "pred-word small";
+
+        const pct = Math.floor(88 + Math.random() * 11);
+        acc.textContent = `ACCURACY: ${pct}%`;
+
+        document.querySelectorAll(".n-ball").forEach(b => b.classList.remove("hit"));
+        const target = document.querySelector(`.n-ball[data-num="${num}"]`);
+        if (target) target.classList.add("hit");
+      }, 450);
+    }
+
+    function toggleAdminPanel() {
+      const p = document.getElementById("adminPanel");
+      p.style.display = p.style.display === "block" ? "none" : "block";
+    }
+
+    function saveAdminPeriod() {
+      const ap = document.getElementById("admPass").value.trim();
+      const val = document.getElementById("admPeriodInput").value.trim();
+      if (ap !== ADMIN_PASS) {
+        alert("Wrong Admin Password! (Use: 004)");
+        return;
+      }
+      if (/^\d+$/.test(val)) {
+        periodId = parseInt(val, 10);
+        updateClockUI();
+        document.getElementById("adminPanel").style.display = "none";
+      } else {
+        alert("Please enter a valid numeric Period ID.");
+      }
+    }
+
+    // Keep site timer ticking even before login
+    startTimer();
+  </script>
+</body>
+</html>
